@@ -141,7 +141,7 @@ export default function BooksCard() {
   // error
   if (status === "error") {
     return (
-      <div className="mt-16 flex flex-col items-center gap-4 text-side dark:text-dside">
+      <div className="mt-16 flex flex-col items-center gap-4 px-6 text-center text-side dark:text-dside">
         <p>مشکلی در بارگذاری کتاب‌ها پیش آمد.</p>
 
         <button
@@ -159,7 +159,7 @@ export default function BooksCard() {
   // not found
   if (filtered.length === 0) {
     return (
-      <div className="mt-16 flex flex-col items-center gap-4 text-side dark:text-dside">
+      <div className="mt-16 flex flex-col items-center gap-4 px-6 text-center text-side dark:text-dside">
         <p className="text-lg font-bold">کتابی پیدا نشد!</p>
         <p className="text-[14px] opacity-70">
           با جستجو یا فیلترهای فعلی هیچ کتابی مطابقت ندارد.
@@ -178,7 +178,7 @@ export default function BooksCard() {
 
   return (
     <>
-      <p className="px-12 mt-6 text-[13px] text-side/70 dark:text-dside/70">
+      <p className="md:px-12 mt-6 text-[13px] text-side/70 dark:text-dside/70 px-8">
         {filtered.length.toLocaleString("fa-IR")} کتاب پیدا شد
       </p>
 

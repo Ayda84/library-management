@@ -21,12 +21,12 @@ export default function AllBooks() {
 
   return (
     <>
-      <div className="flex md:flex-row flex-col items-center justify-between px-12 md:mt-17 mt-14">
-        <h2 className="font-bold text-side md:text-[22px] dark:text-dside">
+      <div className="mt-14 flex flex-col items-center justify-between gap-4 px-4 sm:px-8 md:mt-17 md:flex-row md:px-12">
+        <h2 className="font-bold text-side dark:text-dside md:text-[22px]">
           مجموعه کتاب‌ها
         </h2>
 
-        <div className="flex flex-row items-center justify-center md:gap-3 gap-2 mt-4 md:mt-0">
+        <div className="flex flex-row flex-wrap items-center justify-center gap-2 md:gap-3">
           {categories.map((c) => (
             <button
               key={c.id}
@@ -34,7 +34,7 @@ export default function AllBooks() {
               onClick={() =>
                 update({ category: c.title === "همه" ? null : c.title })
               }
-              className={`text-[13px] md:text-[16px] cursor-pointer border-1 border-accent px-2 py-1 rounded-xl transition-colors duration-300 dark:text-dside ${
+              className={`cursor-pointer rounded-xl border-1 border-accent px-2 py-1 text-[13px] transition-colors duration-300 dark:text-dside md:text-[16px] ${
                 category === c.title
                   ? "bg-four text-primary dark:bg-daccent/70"
                   : "bg-secondary/50 text-side dark:bg-daccent/30"
@@ -46,12 +46,12 @@ export default function AllBooks() {
         </div>
       </div>
 
-      <div className="flex flex-row items-center justify-end gap-4 px-12 mt-5 text-[14px]">
+      <div className="mt-5 flex flex-row flex-wrap items-center justify-center gap-3 px-4 text-[14px] sm:px-8 md:justify-end md:gap-4 md:px-12">
         <button
           type="button"
           aria-pressed={onlyAvailable}
           onClick={() => update({ available: onlyAvailable ? null : "1" })}
-          className={`cursor-pointer border-1 border-accent px-3 py-1 rounded-xl transition-colors duration-300 text-side dark:text-dside ${
+          className={`cursor-pointer rounded-xl border-1 border-accent px-3 py-1 text-side transition-colors duration-300 dark:text-dside text-[12px] ${
             onlyAvailable
               ? "bg-four text-white dark:bg-daccent"
               : "bg-transparent"
@@ -66,7 +66,7 @@ export default function AllBooks() {
             const value = e.target.value as SortKey;
             update({ sort: value === "default" ? null : value });
           }}
-          className="cursor-pointer border-1 border-accent px-2 py-1 rounded-xl bg-transparent text-side dark:text-dside dark:bg-dsecondary outline-none"
+          className="cursor-pointer rounded-xl border-1 border-accent bg-transparent px-2 py-1 text-[12px] text-side outline-none dark:bg-dsecondary dark:text-dside"
         >
           <option value="default">مرتب‌سازی: پیش‌فرض</option>
           <option value="title">بر اساس نام</option>

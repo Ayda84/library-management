@@ -13,7 +13,7 @@ export default function Pagination({ page, totalPages, onChange }: Props) {
     "min-w-9 cursor-pointer rounded-lg border-1 border-accent px-3 py-1 transition-colors duration-300 text-side dark:text-dside disabled:cursor-not-allowed disabled:opacity-40 ";
 
   return (
-    <nav className="mt-10 flex flex-row items-center justify-center gap-2">
+    <nav className="mt-10 flex flex-row flex-wrap items-center justify-center gap-2">
       <button
         type="button"
         disabled={page === 1}

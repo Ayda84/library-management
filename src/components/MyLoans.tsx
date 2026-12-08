@@ -19,7 +19,7 @@ export default function MyLoans() {
     .filter((l) => l.returnedAt === null)
     .sort((a, b) => new Date(a.dueAt).getTime() - new Date(b.dueAt).getTime());
 
-  const history = mine 
+  const history = mine
     .filter((l) => l.returnedAt !== null)
     .sort(
       (a, b) =>
@@ -48,19 +48,19 @@ export default function MyLoans() {
   return (
     <>
       <Header />
-      <div>
-        <h2 className="px-15 mt-10 font-bold text-side dark:text-daccent text-xl">
+
+      
+      <div className="px-4 pb-6 sm:px-8 md:px-15">
+        <h2 className="mt-8 text-xl font-bold text-side dark:text-daccent md:mt-10">
           کتاب‌های در دست شما
         </h2>
 
         {active.length === 0 ? (
-          <p>
-            <p className="text-[14px] opacity-70">
-              فعلاً کتابی در امانت ندارید.
-            </p>
+          <p className="mt-4 text-[14px] text-side opacity-70 dark:text-white">
+            فعلاً کتابی در امانت ندارید.
           </p>
         ) : (
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3 px-15 mt-8">
+          <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
             {active.map((loan) => {
               const book = bookOf(loan.bookId);
               const state = getLoanState(loan.dueAt);
@@ -69,7 +69,7 @@ export default function MyLoans() {
               return (
                 <div
                   key={loan.id}
-                  className="flex flex-row gap-4 rounded-xl border-2 border-secondary p-3 dark:border-daccent/70"
+                  className="flex flex-row gap-3 rounded-xl border-2 border-secondary p-3 dark:border-daccent/70 sm:gap-4"
                 >
                   {book && (
                     <img
@@ -79,10 +79,13 @@ export default function MyLoans() {
                     />
                   )}
 
-                  <div className="flex flex-1 flex-col justify-between gap-2">
+                 
+                  <div className="flex min-w-0 flex-1 flex-col justify-between gap-2">
                     <div>
                       <h4 className="font-bold dark:text-white">{title}</h4>
-                      <p className="text-[12px] opacity-70 dark:text-white">{book?.author}</p>
+                      <p className="text-[12px] opacity-70 dark:text-white">
+                        {book?.author}
+                      </p>
                       <p className="mt-1 text-[12px] dark:text-white">
                         تاریخ امانت: {formatDate(loan.borrowedAt)}
                       </p>
@@ -103,7 +106,7 @@ export default function MyLoans() {
                       type="button"
                       disabled={returningId !== null}
                       onClick={() => handleReturn(loan.id, title)}
-                      className="rounded-lg bg-side/80 px-4 py-1.5 text-[13px] text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer dark:bg-daccent/70"
+                      className="cursor-pointer rounded-lg bg-side/80 px-4 py-1.5 text-[13px] text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-daccent/70"
                     >
                       {returningId === loan.id
                         ? "در حال ثبت..."
@@ -116,19 +119,23 @@ export default function MyLoans() {
           </div>
         )}
 
-        {/* history          */}
-        <h3 className="mt-12 mb-4 font-bold px-15 text-side dark:text-daccent">تاریخچه‌ی امانت‌ها</h3>
+        {/* ---------- تاریخچه ---------- */}
+        <h3 className="mb-4 mt-12 font-bold text-side dark:text-daccent">
+          تاریخچه‌ی امانت‌ها
+        </h3>
 
         {history.length === 0 ? (
-          <p>هنوز کتابی بازگردانده نشده است</p>
+          <p className="text-[14px] text-side opacity-70 dark:text-white">
+            هنوز کتابی بازگردانده نشده است.
+          </p>
         ) : (
-          <div className="flex flex-col items-center justify-center gap-3">
+          <div className="flex flex-col gap-3">
             {history.map((loan) => {
               const book = bookOf(loan.bookId);
               return (
                 <div
                   key={loan.id}
-                  className="flex flex-col gap-1 rounded-xl border border-secondary px-4 py-3 text-[13px] md:flex-row md:items-center md:justify-between dark:border-daccent/50  w-[90%]"
+                  className="flex w-full flex-col gap-1 rounded-xl border border-secondary px-4 py-3 text-[13px] dark:border-daccent/50 md:flex-row md:items-center md:justify-between"
                 >
                   <span className="font-bold text-four dark:text-white">
                     {book?.title ?? "کتاب حذف‌شده"}
@@ -145,6 +152,7 @@ export default function MyLoans() {
           </div>
         )}
       </div>
+
       <Footer />
     </>
   );

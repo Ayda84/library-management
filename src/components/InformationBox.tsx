@@ -63,20 +63,20 @@ export default function InformationBox() {
 
   return (
     <>
-      <div className="flex md:flex-row flex-col items-center justify-center md:mt-18 md:gap-8 gap-3 mt-10">
+      <div className="mt-10 flex flex-col items-center justify-center gap-3 px-4 md:mt-18 md:flex-row md:gap-8 md:px-0">
         {information.map((item) => {
           const Icon = item.icon;
 
           return (
             <div
               key={item.id}
-              className="flex flex-row items-center justify-strat border border-four dark:border-dside md:w-[25%] w-[80%] md:px-5 md:py-5 py-2 md:gap-5 gap-3 rounded-xl dark:bg-dsecondary/90 px-3"
+              className="flex w-full flex-row items-center justify-start gap-3 rounded-xl border border-four px-3 py-2 dark:border-dside dark:bg-dsecondary/90 md:w-[25%] md:gap-5 md:px-5 md:py-5"
             >
-              <div className="text-2xl bg-side/70 dark:bg-daccent/50 p-3 rounded-2xl">
+              <div className="md:text-2xl bg-side/70 dark:bg-daccent/50 p-3 rounded-2xl">
                 <Icon className="text-primary dark:text-dside" />
               </div>
 
-              <div className="flex flex-col items-start justify-start gap-2">
+              <div className="flex flex-col items-start justify-start gap-2 text-[12px] md:text-[16px]">
                 <p className="text-side dark:text-dside">{item.title}</p>
                 <div className="flex flex-row items-center justify-center gap-1 font-bold text-side dark:text-dside">
                   <h3>{item.value}</h3>

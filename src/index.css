@@ -25,8 +25,8 @@
 
 @font-face {
   font-family: iran;
-  src: url("../src/fonts/IRANSans.eot");
-  src: url("../src/fonts/IRANSans.ttf");
-  src: url("../src/fonts/IRANSans.woff");
-  src: url("../src/fonts/IRANSans.woff2");
+  src: url("./fonts/IRANSans.woff2") format("woff2"),
+       url("./fonts/IRANSans.woff") format("woff"),
+       url("./fonts/IRANSans.ttf") format("truetype");
+  font-display: swap;
 }
