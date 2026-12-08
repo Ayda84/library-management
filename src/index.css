@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* font  */
+  --font-sans: iran;
+
+  /*light color  */
+  --color-primary: #F5F5F0;
+  --color-secondary: #E6D8C3;
+  --color-accent: #C2A68C;
+  --color-four: #5D866C;
+  --color-side:#654D3E;
+
+
+  /* dark color  */
+  --color-dprimary: #222831;
+  --color-dsecondary: #31363F;
+  --color-daccent: #76ABAE;
+  --color-dfour: #EEEEEE;
+  --color-dside:#F5E8C7;
+
+}
+
+@font-face {
+  font-family: iran;
+  src: url("../src/fonts/IRANSans.eot");
+  src: url("../src/fonts/IRANSans.ttf");
+  src: url("../src/fonts/IRANSans.woff");
+  src: url("../src/fonts/IRANSans.woff2");
+}
